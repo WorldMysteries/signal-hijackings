@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal hijack. The Max Headroom Incident — Chicago, November 22, 1987</title>
+<meta name="description" content="How an unknown in a Max Headroom mask hijacked the signals of Chicago’s WGN and WTTW twice in one evening: a timeline, a transcript, the technology of the intrusion, and the theories.">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0d0f;
+  --bg-2:#131518;
+  --bg-3:#1b1e22;
+  --line:#2c3036;
+  --text:#ece8dd;
+  --muted:#a9a8a0;
+  --yellow:#e0d92e;
+  --cyan:#27c9c9;
+  --magenta:#dc4bdc;
+  --red:#e0392b;
+  --green:#6dfa7c;
+  --f-display:"Sofia Sans Extra Condensed","Arial Narrow","Roboto Condensed",sans-serif;
+  --f-body:"PT Serif",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1320px;
+  --pad:clamp(1.125rem,4vw,2.5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:clamp(1.0625rem,.3vw + 1rem,1.1875rem);line-height:1.62;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,dl,dd,figure,blockquote{margin:0}
+ol,ul{padding:0;list-style:none}
+svg,canvas{max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+::selection{background:var(--yellow);color:#0c0d0f}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:1rem;top:1rem;z-index:100;background:var(--yellow);color:#0c0d0f;padding:.5rem .75rem;font-family:var(--f-mono);font-size:.8125rem}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.11em;text-transform:uppercase}
+
+/* ---------- top ---------- */
+.bars{height:6px;background:linear-gradient(90deg,#c8c8c0 0 14.2857%,#c9c926 14.2857% 28.5714%,#26c9c9 28.5714% 42.8571%,#2ec44a 42.8571% 57.1428%,#c93fc9 57.1428% 71.4285%,#d0392e 71.4285% 85.7142%,#3142d8 85.7142% 100%)}
+.top{display:flex;flex-wrap:wrap;gap:0 2rem;align-items:center;justify-content:space-between;padding-block:.35rem}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--text);padding:.75rem 0}
+.tally{width:.55rem;height:.55rem;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.top nav{display:flex;flex-wrap:wrap;gap:0 1.35rem}
+.top nav a{color:var(--muted);text-decoration:none;padding:.75rem 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.top nav a:hover{color:var(--text);border-color:var(--yellow)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:center;padding-block:clamp(1.5rem,4vw,3.5rem) clamp(3.5rem,7vw,6rem)}
+.hero > *{min-width:0}
+.eyebrow{color:var(--yellow)}
+h1{font-family:var(--f-display);font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.005em;font-size:clamp(6.5rem,30vw,15rem);margin-top:1.1rem}
+h1 span{display:block}
+h1 .l2{color:var(--yellow);padding:.1em 0;margin:-.1em 0}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1 .l2{background:repeating-linear-gradient(104deg,var(--yellow) 0 .05em,#8f8a17 .05em .08em);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+}
+.hero.glitch h1{animation:hglitch .6s steps(4) 1}
+.lead{font-size:1.18em;line-height:1.5;max-width:33em;margin-top:1.75rem;text-wrap:pretty}
+.unsolved{margin-top:2rem;display:grid;gap:.4rem;border-left:3px solid var(--yellow);padding-left:1rem}
+.unsolved dt{color:var(--muted)}
+.unsolved dd{font-family:var(--f-display);font-weight:800;font-size:clamp(1.9rem,3vw,2.6rem);line-height:1;text-transform:uppercase;font-variant-numeric:tabular-nums}
+
+/* ---------- monitor ---------- */
+.mon-wrap{position:relative}
+.mon-wrap::before{content:"";position:absolute;inset:6% 2%;background:radial-gradient(closest-side,rgba(64,110,220,.38),transparent);filter:blur(48px);z-index:0;transition:background .25s}
+.mon-wrap.hj::before{background:radial-gradient(closest-side,rgba(224,217,46,.3),transparent)}
+.monitor{position:relative;z-index:1;background:linear-gradient(180deg,#212429,#15171b);border:1px solid #353941;border-radius:16px;padding:clamp(.6rem,1.5vw,1rem);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 40px 80px -40px #000}
+.mon-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--f-mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:.1rem .3rem .6rem}
+.mon-status{display:inline-flex;align-items:center;gap:.5rem;color:var(--text);text-align:right}
+.lamp{flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.monitor[data-mode="hijack"] .lamp{background:var(--red);box-shadow:0 0 10px var(--red);animation:blink .5s steps(2) infinite}
+
+.screen{position:relative;aspect-ratio:4/3;background:#040506;border-radius:4.5%/6%;overflow:hidden;isolation:isolate}
+.screen::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
+.screen::after{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;background:radial-gradient(120% 95% at 50% 50%,transparent 55%,rgba(0,0,0,.6) 100%),linear-gradient(158deg,rgba(255,255,255,.08),transparent 28%);box-shadow:inset 0 0 40px rgba(0,0,0,.65)}
+.pic{position:absolute;inset:0;z-index:1}
+.scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.scene > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t-d{font-family:var(--f-display);font-weight:800}
+.t-m{font-family:var(--f-mono);font-weight:500}
+
+.monitor[data-ch="9"]:not([data-mode="hijack"]) .scene-wgn,
+.monitor[data-ch="11"]:not([data-mode="hijack"]) .scene-wttw,
+.monitor[data-mode="hijack"] .scene-hijack{visibility:visible}
+.monitor[data-cut="2"] .scene-hijack,
+.monitor[data-cut="3"] .scene-hijack{visibility:hidden}
+.monitor[data-static="1"] .pic{animation:tear .5s steps(6) both}
+
+.yards{animation:yards 1.2s linear infinite}
+.beam{transform-origin:150px 96px;animation:sweep 5s ease-in-out infinite alternate}
+.fog{animation:fog 14s ease-in-out infinite alternate}
+
+.scene-hijack{background:#2a2b29;filter:saturate(.6) contrast(1.15)}
+.monitor[data-mode="hijack"] .scene-hijack{animation:jit .22s steps(2) infinite}
+.panel{position:absolute;inset:-45%;background:repeating-linear-gradient(90deg,#a2a49d 0 3.2%,#3b3c3a 3.2% 6.4%);animation:sway 2.6s ease-in-out infinite alternate}
+.figwrap{position:absolute;inset:0;transform-origin:50% 45%;transition:transform .2s steps(2)}
+.monitor[data-cut="1"] .figwrap{transform:scale(2.15) translateY(-4%)}
+.fig{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 100%;animation:bob 1.05s ease-in-out infinite alternate}
+.scene-hijack::after{content:"";position:absolute;left:0;right:0;top:0;height:18%;background:linear-gradient(transparent,rgba(255,255,255,.16),transparent);animation:roll 3.4s linear infinite}
+
+.noise{position:absolute;inset:0;width:100%;height:100%;z-index:4;opacity:.08;image-rendering:pixelated;mix-blend-mode:screen;pointer-events:none}
+.monitor[data-cut="3"] .noise{opacity:.55}
+.monitor[data-static="1"] .noise{opacity:1;mix-blend-mode:normal}
+
+.osd{position:absolute;z-index:5;top:5.5%;right:6.5%;display:flex;gap:.7em;font-family:var(--f-mono);font-weight:600;font-size:clamp(.75rem,1.8vw,1.05rem);color:var(--green);text-shadow:0 0 6px rgba(109,250,124,.7);letter-spacing:.06em}
+.cap{position:absolute;z-index:5;left:6%;right:6%;bottom:7%;text-align:center;font-family:var(--f-mono);font-weight:500;font-size:clamp(.72rem,1.7vw,.98rem);line-height:1.5;color:#fff;pointer-events:none}
+.cap span{background:#000;padding:.12em .5em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cap span:empty{display:none}
+
+.mon-bar{height:3px;background:#090a0c;margin-top:.7rem;border-radius:2px;overflow:hidden}
+.mon-bar i{display:block;height:100%;width:0;background:var(--yellow)}
+.mon-ctrl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
+.ch,.snd{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;background:#0d0f11;border:1px solid #3a3f47;border-radius:6px;min-height:46px;padding:.35rem .85rem;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;color:var(--muted);transition:border-color .15s,color .15s}
+.ch:hover,.snd:hover{color:var(--text);border-color:#5a606a}
+.ch::before{content:"";flex:none;width:.42rem;height:.42rem;border-radius:50%;background:#2c3037}
+.ch b{font-family:var(--f-display);font-size:1.6rem;font-weight:800;color:var(--text);line-height:1;letter-spacing:0}
+.ch[aria-pressed="true"]{border-color:var(--green);color:var(--text)}
+.ch[aria-pressed="true"]::before{background:var(--green);box-shadow:0 0 6px var(--green)}
+.snd[aria-pressed="true"]{border-color:var(--yellow);color:var(--text)}
+.go{grid-column:1/-1;min-height:54px;background:var(--yellow);color:#0c0d0f;border:0;border-radius:6px;font-family:var(--f-display);font-weight:800;font-size:1.6rem;letter-spacing:.03em;text-transform:uppercase;padding:.35rem 1.2rem;transition:background .15s}
+.go:hover{background:#f3ec55}
+.go:active{transform:translateY(1px)}
+.go[data-on="1"]{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--red)}
+.go[data-on="1"]:hover{background:rgba(224,57,43,.15)}
+.aux{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.tc{font-family:var(--f-mono);font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.mon-note{font-size:.8125rem;line-height:1.45;color:var(--muted);margin-top:.9rem;padding-inline:.3rem}
+
+/* ---------- sections ---------- */
+.sec{padding-block:clamp(4rem,9vw,8rem);border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:1rem 3rem;margin-bottom:clamp(2rem,5vw,3.75rem)}
+.sec-head .eyebrow{grid-column:1/-1}
+.sec-head p:not(.eyebrow){color:var(--muted);max-width:46ch;align-self:end}
+h2{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(2.9rem,7vw,5.75rem);line-height:.9;max-width:17ch;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:800;font-size:clamp(1.65rem,2.6vw,2.15rem);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+
+.duo{display:grid;gap:2rem 4rem}
+.big{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1;text-transform:uppercase;text-wrap:balance}
+.big em{font-style:normal;color:var(--yellow)}
+.prose{max-width:62ch}
+.prose p + p{margin-top:1em}
+.prose i{font-style:italic}
+
+/* chronicle */
+.sched{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem 2rem;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.when{display:flex;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap}
+.when time,.when .t{font-family:var(--f-display);font-weight:800;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:.9;font-variant-numeric:tabular-nums;color:var(--muted)}
+.when .chn{color:var(--muted)}
+.row p{color:var(--muted);max-width:64ch;margin-top:.55rem}
+.row.intr{--in:clamp(.9rem,2vw,1.5rem);background:repeating-linear-gradient(115deg,rgba(224,217,46,.1) 0 2px,transparent 2px 12px);padding-inline:var(--in);margin-inline:calc(-1 * var(--in));border-left:4px solid var(--yellow);border-bottom-color:transparent}
+.row.intr .when time{color:var(--yellow)}
+.row.intr p{color:var(--text)}
+.tag{display:inline-block;background:var(--yellow);color:#0c0d0f;padding:.2rem .5rem;font-weight:600;margin-bottom:.7rem;font-size:.6875rem}
+.dur{margin-top:1.1rem;display:grid;gap:.4rem;color:var(--muted);max-width:30rem}
+.dur i{display:block;height:8px;background:rgba(255,255,255,.08)}
+.dur i::after{content:"";display:block;height:100%;width:var(--w);background:var(--yellow)}
+
+/* tape */
+.lines{border-top:1px solid var(--line)}
+.ln{display:grid;gap:1rem 3rem;padding:clamp(1.5rem,3vw,2.25rem) 0;border-bottom:1px solid var(--line)}
+.ln blockquote p{font-style:italic;font-size:clamp(1.4rem,2.5vw,1.95rem);line-height:1.22;text-wrap:balance}
+.ln .en{display:block;font-family:var(--f-mono);font-size:.8125rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+.ln .note{color:var(--muted);max-width:56ch}
+.ln .note b{color:var(--text);font-weight:700}
+
+/* tech */
+.lab{display:grid;gap:2.25rem;align-items:start;margin-top:clamp(2rem,5vw,3.5rem)}
+.city{width:100%;height:auto;display:block;background:linear-gradient(#111620,#0c0d0f 72%);border:1px solid var(--line);border-radius:10px}
+.flow{animation:flow 1s linear infinite}
+#beamP{transition:stroke-width .15s,opacity .15s}
+#arcs{stroke:var(--cyan);transition:stroke .2s}
+#arcs path{animation:pulse 1.8s ease-in-out infinite}
+#arcs path:nth-child(3n+2){animation-delay:.25s}
+#arcs path:nth-child(3n){animation-delay:.5s}
+.city[data-s="mix"] #arcs{stroke:#a2a49d;stroke-dasharray:3 5}
+.city[data-s="hj"] #arcs{stroke:var(--magenta)}
+.city text{font-family:var(--f-mono);font-size:17px;letter-spacing:.08em;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:.9rem;color:var(--muted);font-size:.6875rem}
+.legend span{display:inline-flex;align-items:center;gap:.5rem}
+.legend i{width:1.6rem;height:0;border-top:3px dashed var(--c)}
+.lab-ui label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;color:var(--text)}
+.lab-ui output{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:1;color:var(--magenta);letter-spacing:0;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:.25rem 0 0;--p:15%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--magenta) var(--p),#30343b var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#30343b}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--magenta)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--text);border:5px solid var(--magenta);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--text);border:5px solid var(--magenta)}
+.meter{display:grid;gap:.35rem;margin-top:1rem;color:var(--muted);font-size:.6875rem}
+.meter i{display:block;height:10px;background:var(--bg-3);border-radius:2px;overflow:hidden}
+.meter i::after{content:"";display:block;height:100%;width:var(--v);background:var(--c);transition:width .15s}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center;margin-top:1.5rem;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--bg-2)}
+.verdict b{display:block;font-family:var(--f-display);font-weight:800;font-size:1.7rem;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.verdict p{color:var(--muted);font-size:.9375rem;line-height:1.45;margin-top:.4rem}
+.verdict[data-s="ok"] b{color:var(--cyan)}
+.verdict[data-s="hj"] b{color:var(--magenta)}
+.mini{position:relative;width:104px;aspect-ratio:4/3;border-radius:7px/8px;overflow:hidden;background:#17305e}
+.mini > *{position:absolute;inset:0;visibility:hidden}
+.mini .m-ok{display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:3rem;line-height:1;color:#fff}
+.mini .m-mix{background:repeating-linear-gradient(0deg,#9a9a9a 0 2px,#1d1d1d 2px 5px,#666 5px 6px,#111 6px 9px);animation:mixroll .3s steps(3) infinite}
+.mini .m-hj{background:repeating-linear-gradient(100deg,#a2a49d 0 6px,#3b3c3a 6px 12px)}
+.mini .m-hj svg{width:100%;height:100%;display:block}
+.verdict[data-s="ok"] .m-ok,.verdict[data-s="mix"] .m-mix,.verdict[data-s="hj"] .m-hj{visibility:visible}
+
+/* case */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.5rem;margin-bottom:clamp(2.5rem,6vw,4.5rem)}
+.stat{border-top:1px solid var(--line);padding-top:1rem}
+.stat b{display:block;font-family:var(--f-display);font-weight:900;font-size:clamp(3.6rem,8vw,6.5rem);line-height:.85;font-variant-numeric:tabular-nums}
+.stat.key b{color:var(--yellow)}
+.stat span{display:block;color:var(--muted);margin-top:.7rem;font-size:.9375rem;line-height:1.4;max-width:22ch}
+.asides{display:grid;gap:1.75rem;align-content:start}
+.aside{border-left:3px solid var(--line);padding-left:1.1rem}
+.aside h3{font-size:1.55rem;margin-bottom:.5rem}
+.aside p{color:var(--muted);font-size:.9375rem;line-height:1.55}
+
+/* theories */
+.theories{display:grid;gap:2.5rem}
+.th{border-top:3px solid var(--text);padding-top:1.1rem}
+.th .mono{color:var(--muted);display:block;margin-bottom:.6rem}
+.th p{color:var(--muted);margin-top:.8rem}
+.th p b{color:var(--text)}
+.th ul{margin-top:.8rem;color:var(--muted)}
+.th li{padding:.55rem 0 .55rem 1.4rem;border-bottom:1px solid var(--line);position:relative}
+.th li::before{content:"";position:absolute;left:0;top:1.2em;width:.7rem;border-top:2px solid var(--yellow)}
+.th.known{border-top-color:var(--yellow)}
+
+/* closing + footer */
+.closing{border-top:1px solid var(--line);background:repeating-linear-gradient(115deg,rgba(224,217,46,.07) 0 2px,transparent 2px 14px);padding-block:clamp(4rem,10vw,9rem)}
+.closing-line{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(3rem,9vw,8rem);line-height:.86;text-wrap:balance}
+.closing-line em{font-style:normal;color:var(--yellow)}
+.replay{display:inline-flex;align-items:center;gap:.7rem;margin-top:2.25rem;min-height:54px;padding:.4rem 1.4rem;background:var(--yellow);color:#0c0d0f;text-decoration:none;border-radius:6px;font-family:var(--f-display);font-weight:800;font-size:1.6rem;text-transform:uppercase;letter-spacing:.03em;transition:background .15s}
+.replay:hover{background:#f3ec55}
+footer{border-top:1px solid var(--line);padding-block:2.5rem 3.5rem;color:var(--muted);font-size:.875rem;line-height:1.55}
+.foot{display:grid;gap:2rem 4rem}
+footer h2{font-family:var(--f-mono);font-weight:500;font-size:.75rem;letter-spacing:.11em;line-height:1.5;color:var(--text);margin-bottom:.8rem;max-width:none}
+footer li + li{margin-top:.45rem}
+footer a{text-decoration-color:var(--yellow);text-underline-offset:3px}
+footer a:hover{color:var(--text)}
+
+/* ---------- breakpoints ---------- */
+@media (min-width:720px){
+  .mon-ctrl{grid-template-columns:auto auto minmax(0,1fr)}
+  .go{grid-column:auto}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .sec-head{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .duo{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .row{grid-template-columns:minmax(0,3fr) minmax(0,9fr)}
+  .when{flex-direction:column;gap:.5rem}
+  .ln{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .theories{grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem}
+  .foot{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .case-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+}
+@media (min-width:1024px){
+  .hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  h1{font-size:clamp(8rem,13.5vw,12.5rem)}
+  .lab{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem}
+}
+
+/* ---------- keyframes ---------- */
+@keyframes hglitch{0%{transform:none}25%{transform:translateX(-.04em) skewX(-7deg)}50%{transform:translateX(.05em) skewX(5deg)}75%{transform:translateX(-.02em)}100%{transform:none}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes tear{0%{transform:none}20%{transform:translate(-5%,0) skewX(-14deg)}40%{transform:translate(6%,-12%) skewX(10deg)}60%{transform:translate(-2%,18%) skewX(-4deg)}80%{transform:translate(1%,-30%)}100%{transform:none}}
+@keyframes yards{to{transform:translateX(-30px)}}
+@keyframes sweep{from{transform:scaleX(1)}to{transform:scaleX(-1)}}
+@keyframes fog{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+@keyframes jit{50%{transform:translateX(.5%)}}
+@keyframes sway{from{transform:rotate(-24deg)}to{transform:rotate(26deg)}}
+@keyframes bob{from{transform:translate(-2%,1%) rotate(-3.5deg)}to{transform:translate(2%,-1%) rotate(3.5deg)}}
+@keyframes roll{from{transform:translateY(-120%)}to{transform:translateY(680%)}}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@keyframes pulse{50%{opacity:.25}}
+@keyframes mixroll{to{background-position:0 9px}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared symbol: the man in the mask (illustration) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="fig" viewBox="0 0 400 300">
+      <path d="M70 300 96 246 168 220 232 220 304 246 330 300Z" fill="#232428"/>
+      <path d="M168 220 200 268 232 220Z" fill="#e9e6da"/>
+      <path d="M192 232h16l6 68h-28Z" fill="#6a1f1f"/>
+      <path d="M168 220 186 214 200 268 176 250Z" fill="#34363b"/>
+      <path d="M232 220 214 214 200 268 224 250Z" fill="#34363b"/>
+      <path d="M178 196h44v30l-22 14-22-14Z" fill="#c9bf97"/>
+      <path d="M140 128l-10 6 4 30 10 4Z" fill="#c9bf97"/>
+      <path d="M260 128l10 6-4 30-10 4Z" fill="#c9bf97"/>
+      <path d="M146 92H254l8 58-12 54-30 24H180l-30-24-12-54Z" fill="#e4dbb6"/>
+      <path d="M138 150l12 54 30 24-14-48Z" fill="#c9bf97"/>
+      <path d="M262 150l-12 54-30 24 14-48Z" fill="#c9bf97"/>
+      <path d="M134 104 144 60 196 42 250 50 270 78 266 108 254 92 226 84H172L146 92Z" fill="#efe384"/>
+      <path d="M144 60 196 42 250 50 214 60 170 62Z" fill="#fbf5bd"/>
+      <path d="M142 116H258l-3 32-41 4-8-16h-12l-8 16-41-4Z" fill="#0d0e10"/>
+      <path d="M152 122h30l-6 8h-22Z" fill="#4c4f57"/>
+      <path d="M218 122h30l-4 8h-22Z" fill="#4c4f57"/>
+      <path d="M200 152l10 26h-18Z" fill="#c9bf97"/>
+      <path d="M162 188Q200 200 238 188l-6 18Q200 220 168 206Z" fill="#111"/>
+      <path d="M168 192Q200 202 232 192l-3 9Q200 212 171 201Z" fill="#f4f1e6"/>
+      <path d="M184 195v12M200 197v13M216 195v12" stroke="#111" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bars" aria-hidden="true"></div>
+<header class="wrap top mono">
+  <a class="brand" href="#top"><span class="tally" aria-hidden="true"></span>Chicago · 22.11.1987</a>
+  <nav aria-label="Sections">
+    <a href="#chronicle">Timeline</a>
+    <a href="#tape">Transcript</a>
+    <a href="#tech">Technique</a>
+    <a href="#case">Investigation</a>
+    <a href="#theories">Theories</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="wrap hero" id="hero">
+  <div class="hero-text">
+    <p class="eyebrow mono">The Max Headroom Incident</p>
+    <h1><span>SIGNAL</span><span class="l2">HIJACK</span></h1>
+    <p class="lead">On Sunday evening, November 22, 1987, someone in a rubber Max Headroom mask hijacked the signals of Chicago’s television stations twice in two hours. Nobody knows who it was — to this day.</p>
+    <dl class="unsolved">
+      <dt class="mono">Unsolved</dt>
+      <dd id="since">more than 38 years</dd>
+    </dl>
+  </div>
+
+  <div class="mon-wrap" id="monWrap">
+    <div class="monitor" id="monitor" data-ch="9" data-mode="normal" data-static="0" data-cut="0">
+      <div class="mon-head">
+        <span>Control monitor</span>
+        <span class="mon-status"><i class="lamp" aria-hidden="true"></i><span id="monStatus">On air as scheduled</span></span>
+      </div>
+
+      <div class="screen">
+        <div class="pic">
+
+          <!-- channel 9: a news studio stand-in -->
+          <div class="scene scene-wgn">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: the sports block of the evening news on channel 9">
+              <defs>
+                <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3b78"/><stop offset="1" stop-color="#0e1d3d"/></linearGradient>
+                <clipPath id="clipHl"><rect x="218" y="68" width="150" height="104"/></clipPath>
+              </defs>
+              <rect width="400" height="300" fill="url(#gW)"/>
+              <g stroke="#7fa0e0" opacity=".22"><path d="M0 50H400M0 100H400M0 150H400M0 200H400"/></g>
+              <rect x="214" y="64" width="158" height="112" fill="#07080a"/>
+              <g clip-path="url(#clipHl)">
+                <rect x="218" y="68" width="150" height="104" fill="#2c7a39"/>
+                <g class="yards" stroke="#e9f3e6" stroke-width="2" opacity=".85"><path d="M218 68v104M248 68v104M278 68v104M308 68v104M338 68v104M368 68v104M398 68v104"/></g>
+                <rect x="218" y="116" width="150" height="8" fill="#e9f3e6" opacity=".18"/>
+              </g>
+              <text x="216" y="194" class="t-m" font-size="10" fill="#cfdcf5" letter-spacing="1">GAME RECAP</text>
+              <path d="M52 262 72 196 112 178H148L188 196 208 262Z" fill="#1d1f26"/>
+              <path d="M112 178 130 214 148 178Z" fill="#e8e6de"/>
+              <path d="M126 190h8l4 60h-16Z" fill="#a5282a"/>
+              <rect x="116" y="150" width="28" height="32" fill="#d3a17f"/>
+              <ellipse cx="130" cy="124" rx="30" ry="36" fill="#e3b593"/>
+              <path d="M100 118Q102 82 132 82 162 84 160 120 150 100 130 100 110 100 100 118Z" fill="#4a3526"/>
+              <rect y="246" width="400" height="54" fill="#0b1730"/>
+              <rect x="24" y="230" width="236" height="28" fill="#ece8dd"/>
+              <rect x="24" y="258" width="170" height="18" fill="#c8281f"/>
+              <text x="34" y="251" class="t-d" font-size="21" fill="#0c0d0f" letter-spacing=".5">DAN ROAN · SPORTS</text>
+              <text x="34" y="271" class="t-m" font-size="10" fill="#fff" letter-spacing="1">THE NINE O’CLOCK NEWS</text>
+              <text x="352" y="282" class="t-d" font-size="46" fill="#fff" opacity=".9">9</text>
+            </svg>
+          </div>
+
+          <!-- channel 11: a stand-in TV drama frame (lighthouse) -->
+          <div class="scene scene-wttw">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: a lighthouse in the fog — a Doctor Who episode on channel 11">
+              <defs>
+                <linearGradient id="gFog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9c8c4" stop-opacity="0"/><stop offset=".5" stop-color="#b9c8c4" stop-opacity=".5"/><stop offset="1" stop-color="#b9c8c4" stop-opacity="0"/></linearGradient>
+              </defs>
+              <rect width="400" height="300" fill="#0d1d26"/>
+              <circle cx="318" cy="70" r="18" fill="#cfd8d2" opacity=".45"/>
+              <g class="beam"><path d="M150 96 440 44V152Z" fill="#f3efc8" opacity=".3"/></g>
+              <path d="M134 110h32l10 122h-52Z" fill="#c9cfc9"/>
+              <path d="M131 150h38l2 26h-42Z" fill="#7d2a26"/>
+              <rect x="136" y="84" width="28" height="26" fill="#1c2a30"/>
+              <rect x="141" y="88" width="18" height="18" fill="#f6efb0"/>
+              <path d="M132 84h36l-18-18Z" fill="#26343a"/>
+              <rect x="128" y="108" width="44" height="5" fill="#26343a"/>
+              <path d="M40 300 70 250 110 228 190 226 240 244 290 262 330 300Z" fill="#070e12"/>
+              <rect y="270" width="400" height="30" fill="#0a171d"/>
+              <g stroke="#2d4a55" stroke-width="2"><path d="M0 280h60M90 286h80M220 278h70M320 288h60"/></g>
+              <rect class="fog" x="-100" y="176" width="600" height="70" fill="url(#gFog)"/>
+              <text x="26" y="34" class="t-m" font-size="10" fill="#cfe0da" letter-spacing="1">DOCTOR WHO</text>
+              <text x="26" y="56" class="t-d" font-size="21" fill="#fff" letter-spacing=".5">“HORROR OF FANG ROCK”</text>
+              <text x="340" y="284" class="t-d" font-size="42" fill="#fff" opacity=".85">11</text>
+            </svg>
+          </div>
+
+          <!-- the hijack -->
+          <div class="scene scene-hijack">
+            <div class="panel"></div>
+            <div class="figwrap">
+              <svg class="fig" viewBox="0 0 400 300" role="img" aria-label="Illustration: a man in a mask and dark glasses in front of swaying stripes"><use href="#fig"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <canvas class="noise" id="noise" width="160" height="120" aria-hidden="true"></canvas>
+        <div class="osd" aria-hidden="true"><span id="osdCh">CH 09</span><span id="osdName">WGN-TV</span></div>
+        <p class="cap"><span id="cap" aria-live="polite"></span></p>
+      </div>
+
+      <div class="mon-bar" aria-hidden="true"><i id="bar"></i></div>
+
+      <div class="mon-ctrl">
+        <button type="button" class="ch" data-ch="9" aria-pressed="true"><b>9</b>WGN</button>
+        <button type="button" class="ch" data-ch="11" aria-pressed="false"><b>11</b>WTTW</button>
+        <button type="button" class="go" id="go" data-on="0">Hijack the signal</button>
+        <div class="aux">
+          <span class="tc" id="tc" aria-label="Intrusion time">00:00 / 00:30</span>
+          <button type="button" class="snd" id="snd" aria-pressed="false">Hum: off</button>
+        </div>
+      </div>
+      <p class="mon-note">Reconstruction: the picture is an illustration, not recorded footage; the quotes are translated from the surviving broadcast; time is compressed roughly threefold.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE MASK ================= -->
+<section class="sec" id="mask">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">The mask</p>
+      <h2>Whose face he put on</h2>
+    </div>
+    <div class="duo">
+      <p class="big">The most famous “computer-generated” TV host of the eighties was <em>an actor in prosthetics</em>.</p>
+      <div class="prose">
+        <p>Max Headroom debuted in 1985 on Britain’s Channel 4: a sardonic, stuttering TV presenter, supposedly spawned by a computer. In reality he was played by actor Matt Frewer — in latex prosthetics and a stiff shiny suit, in front of moving lines.</p>
+        <p>By 1987 Max had his own show, a series on the American ABC network, and a Coca-Cola ad contract with the slogan <i lang="en">Catch the wave</i>. He had become the face of television itself: self-assured, glossy, synthetic.</p>
+        <p>The unknown attacker from Chicago took this character’s rubber mask, dark glasses, and a sheet of corrugated metal that swayed behind him in place of computer graphics. And he went on air uninvited.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="sec" id="chronicle">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">Timeline · Sunday, November 22, 1987</p>
+      <h2>Two items that were never on the schedule</h2>
+      <p>Times are Chicago local. Sources disagree on the durations: the first intrusion is estimated at 17–30 seconds, the second at roughly a minute and a half.</p>
+    </div>
+
+    <ol class="sched">
+      <li class="row">
+        <div class="when"><time datetime="1987-11-22T21:00">21:00</time><span class="chn mono">Channel 9 · WGN-TV</span></div>
+        <div>
+          <h3>The Nine O’Clock News</h3>
+          <p>The evening newscast runs as planned. In the sports block, Dan Roan talks about today’s Chicago Bears game.</p>
+        </div>
+      </li>
+      <li class="row intr">
+        <div class="when"><time datetime="1987-11-22T21:14">21:14</time><span class="chn mono">Channel 9 · WGN-TV</span></div>
+        <div>
+          <span class="tag mono">Off schedule</span>
+          <h3>The first intrusion</h3>
+          <p>The screens go dark for about fifteen seconds. Then a figure in a Max Headroom mask and dark glasses appears, swaying in front of a sheet of corrugated metal. There is no voice — the intruders failed to transmit audio, and only a loud hum is heard.</p>
+          <div class="dur mono" style="--w:33.3%"><span>On air ≈ 30 seconds</span><i aria-hidden="true"></i></div>
+        </div>
+      </li>
+      <li class="row">
+        <div class="when"><span class="t">+0:30</span><span class="chn mono">Channel 9 · WGN-TV</span></div>
+        <div>
+          <h3>The feed is restored by hand</h3>
+          <p>WGN engineers switch the frequency of the link that carries the signal from the studio to the transmitter atop the John Hancock Center — and the takeover collapses. Roan is back on screen: “Well, if you’re wondering what happened, so am I.” He jokes that the computer running the newscast “went haywire”, and starts the story over.</p>
+        </div>
+      </li>
+      <li class="row intr">
+        <div class="when"><time datetime="1987-11-22T23:20">≈23:20</time><span class="chn mono">Channel 11 · WTTW</span></div>
+        <div>
+          <span class="tag mono">Off schedule</span>
+          <h3>The second intrusion</h3>
+          <p>The public channel is showing the first part of “Horror of Fang Rock”, a Doctor Who story, when the picture gives way to the same man in the mask. This time he has sound — distorted, full of crackle. In ninety seconds he manages to insult WGN’s sportscaster, parody a Coca-Cola commercial, and bare his backside to a fly swatter.</p>
+          <div class="dur mono" style="--w:100%"><span>On air ≈ 90 seconds</span><i aria-hidden="true"></i></div>
+        </div>
+      </li>
+      <li class="row">
+        <div class="when"><span class="t">+1:30</span><span class="chn mono">Channel 11 · WTTW</span></div>
+        <div>
+          <h3>No one can stop it</h3>
+          <p>Technicians at the WTTW studio watch it all on their monitors but can do nothing: at this hour there are no engineers on duty at the Sears Tower, where the transmitter sits. “The weirder it got, the more we fidgeted because we were helpless,” recalled the director on duty, Paul Rizzo. The transmission cuts out on its own and the series resumes. Viewers start calling the station.</p>
+        </div>
+      </li>
+      <li class="row">
+        <div class="when"><time datetime="1987-11-23">23.11</time><span class="chn mono">The next day</span></div>
+        <div>
+          <h3>The case is opened</h3>
+          <p>Newspapers across the country write about the hack. The Federal Communications Commission (FCC) opens an inquiry, and the FBI joins in.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= TRANSCRIPT ================= -->
+<section class="sec" id="tape">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">Transcript · channel 11</p>
+      <h2>Ninety seconds in which everything is a reference</h2>
+      <p>The audio of the second intrusion is distorted, and some words are hard to make out. Here are the lines that could be recovered from the recording — and what they allude to.</p>
+    </div>
+
+    <ol class="lines">
+      <li class="ln">
+        <blockquote><p>“That does it. He’s a frickin’ nerd.”</p></blockquote>
+        <p class="note"><b>His first words on screen.</b> Who he means is unclear, but the lines that follow hit at WGN — the station hijacked two hours earlier.</p>
+      </li>
+      <li class="ln">
+        <blockquote><p>“I think I’m better than Chuck Swirsky. Frickin’ liberal!”</p></blockquote>
+        <p class="note"><b>Chuck Swirsky</b> was WGN’s sportscaster. What the man in the mask had against him remains unknown.</p>
+      </li>
+      <li class="ln">
+        <blockquote><p>“Catch the wave!”</p></blockquote>
+        <p class="note"><b>Coca-Cola’s slogan</b> from the campaign whose face was the real Max Headroom. The man in the mask says it while holding a can of Pepsi.</p>
+      </li>
+      <li class="ln">
+        <blockquote><p>“Your love is fading.”</p></blockquote>
+        <p class="note"><b>Sung after a series of groans.</b> He then hums the theme from the opening of Clutch Cargo, an American cartoon series from 1959.</p>
+      </li>
+      <li class="ln">
+        <blockquote><p>“I still see the X!”</p></blockquote>
+        <p class="note"><b>A nod to the final episode of Clutch Cargo.</b> Because of the distortion, the line is often heard differently: as <span lang="en">I stole CBS</span>.</p>
+      </li>
+      <li class="ln">
+        <blockquote><p>“I made a giant masterpiece for all the Greatest World Newspaper nerds.”</p></blockquote>
+        <p class="note"><b>The WGN call letters</b> stand for <span lang="en">World's Greatest Newspaper</span>: the station was founded by the Chicago Tribune. Right before this line he grunts as if relieving himself — the “masterpiece” is exactly about that.</p>
+      </li>
+      <li class="ln">
+        <blockquote><p>“My brother is wearing the other one.”</p></blockquote>
+        <p class="note"><b>He pulls on a knitted glove</b> and complains that it is dirty. Nobody has ever explained what that means.</p>
+      </li>
+      <li class="ln">
+        <blockquote><p>“Oh no, they’re coming to get me! Ah, make it stop!”</p></blockquote>
+        <p class="note"><b>A crude cut.</b> The mask is held up to the camera while the man stands sideways, trousers down. A figure in a maid costume enters the frame and swats him with a fly swatter. Static — and Doctor Who is back on screen.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= TECHNIQUE ================= -->
+<section class="sec" id="tech">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">Technique</p>
+      <h2>The loudest one wins</h2>
+      <p>Nobody broke into the studio. It was enough to “shine” on the tower more strongly than the station itself.</p>
+    </div>
+
+    <div class="duo">
+      <p class="big">The receiver on the tower can’t tell its own signal from a stranger’s. It takes <em>whichever signal is stronger</em>.</p>
+      <div class="prose">
+        <p>The transmitting antennas of Chicago’s stations stood on top of skyscrapers: WGN’s on the John Hancock Center, WTTW’s on the Sears Tower. The picture traveled from the studio to the tower as a narrow microwave beam.</p>
+        <p>Such a link has a weak spot — capture effect. When two signals arrive at the receiver on the same frequency, it locks onto the more powerful one and suppresses the weaker. That is exactly how WGN’s engineers saved the day by changing frequency: the rogue beam simply stopped landing on the receiver.</p>
+        <p>Experts said such a stunt requires serious knowledge, a powerful transmitter, and a spot from which both towers are visible. After the United States switched to digital broadcasting in 2009, pulling it off became practically impossible.</p>
+      </div>
+    </div>
+
+    <div class="lab">
+      <figure>
+        <svg class="city" id="city" data-s="ok" viewBox="0 0 600 400" role="img" aria-labelledby="cT cD">
+          <title id="cT">Diagram of the signal hijack</title>
+          <desc id="cD">A studio beams its signal to a receiver on a skyscraper. A rogue transmitter aims its own beam at the same receiver; when it is stronger, the rogue picture goes out on air.</desc>
+          <g fill="#151920">
+            <rect x="0" y="250" width="40" height="110"/><rect x="130" y="230" width="46" height="130"/><rect x="182" y="270" width="40" height="90"/>
+            <rect x="344" y="210" width="44" height="150"/><rect x="394" y="255" width="54" height="105"/><rect x="552" y="240" width="48" height="120"/>
+          </g>
+          <rect y="360" width="600" height="40" fill="#090a0c"/>
+          <path d="M0 360H600" stroke="#2c3036"/>
+          <!-- studio -->
+          <rect x="28" y="296" width="92" height="64" fill="#1f242b" stroke="#3b424b"/>
+          <g fill="#27c9c9" opacity=".55"><rect x="38" y="308" width="14" height="10"/><rect x="58" y="308" width="14" height="10"/><rect x="78" y="308" width="14" height="10"/><rect x="38" y="328" width="14" height="10"/><rect x="58" y="328" width="14" height="10"/></g>
+          <path d="M104 296v-12" stroke="#9aa0a8" stroke-width="3"/>
+          <circle cx="106" cy="279" r="7" fill="#ece8dd"/>
+          <!-- tower -->
+          <path d="M466 360 476 100h48l10 260Z" fill="#1c2026" stroke="#3b424b"/>
+          <path d="M475 120 529 190M525 120 471 190M472 190 531 260M528 190 469 260M469 260 533 330M531 260 467 330" stroke="#323841" stroke-width="2"/>
+          <path d="M500 100V36M514 100V62" stroke="#9aa0a8" stroke-width="3"/>
+          <path d="M470 152h-8" stroke="#9aa0a8" stroke-width="3"/>
+          <circle cx="459" cy="152" r="7" fill="#ece8dd"/>
+          <!-- rogue transmitter -->
+          <rect x="238" y="322" width="96" height="38" fill="#1f1a22" stroke="#5a3a5c"/>
+          <text x="286" y="350" text-anchor="middle" style="font-size:24px;fill:#dc4bdc;font-weight:600">?</text>
+          <path d="M290 322v-8" stroke="#9aa0a8" stroke-width="3"/>
+          <circle cx="291" cy="310" r="7" fill="#dc4bdc"/>
+          <!-- beams -->
+          <line class="flow" x1="112" y1="277" x2="452" y2="151" stroke="#27c9c9" stroke-width="3" stroke-dasharray="10 8"/>
+          <line class="flow" id="beamP" x1="297" y1="306" x2="453" y2="156" stroke="#dc4bdc" stroke-width="1.5" stroke-dasharray="10 8"/>
+          <!-- on air -->
+          <g id="arcs" fill="none" stroke-width="2.5" stroke-linecap="round">
+            <path d="M486.2 24.4A18 18 0 0 0 486.2 47.6"/><path d="M475.5 15.4A32 32 0 0 0 475.5 56.6"/><path d="M464.8 6.4A46 46 0 0 0 464.8 65.6"/>
+            <path d="M513.8 24.4A18 18 0 0 1 513.8 47.6"/><path d="M524.5 15.4A32 32 0 0 1 524.5 56.6"/><path d="M535.2 6.4A46 46 0 0 1 535.2 65.6"/>
+          </g>
+          <text x="74" y="386" text-anchor="middle">STUDIO</text>
+          <text x="286" y="386" text-anchor="middle">ROGUE TRANSMITTER</text>
+          <text x="500" y="386" text-anchor="middle">TOWER</text>
+        </svg>
+        <figcaption class="legend mono">
+          <span><i style="--c:#27c9c9"></i>Studio beam</span>
+          <span><i style="--c:#dc4bdc"></i>Rogue beam</span>
+          <span><i style="--c:#a9a8a0;border-top-style:solid"></i>Arcs above the tower — what goes out to the city</span>
+        </figcaption>
+      </figure>
+
+      <div class="lab-ui">
+        <label class="mono" for="pwr">Rogue transmitter power <output id="pwrOut" for="pwr">15%</output></label>
+        <input type="range" id="pwr" min="0" max="100" step="1" value="15">
+        <div class="meter mono" style="--c:#27c9c9;--v:45%"><span>Studio signal at the receiver</span><i aria-hidden="true"></i></div>
+        <div class="meter mono" id="mP" style="--c:#dc4bdc;--v:15%"><span>Rogue signal at the receiver</span><i aria-hidden="true"></i></div>
+        <div class="verdict" id="verdict" data-s="ok" aria-live="polite">
+          <div class="mini" aria-hidden="true">
+            <div class="m-ok">9</div>
+            <div class="m-mix"></div>
+            <div class="m-hj"><svg viewBox="0 0 400 300"><use href="#fig"/></svg></div>
+          </div>
+          <div>
+            <b id="vT">Studio on air</b>
+            <p id="vD">The rogue signal is too weak: the receiver doesn’t even notice it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INVESTIGATION ================= -->
+<section class="sec" id="case">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">Investigation</p>
+      <h2>No names, no arrests</h2>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>2</b><span>intrusions in a single evening, about two hours apart</span></div>
+      <div class="stat"><b>≥2</b><span>participants: the man in the mask and the figure with a fly swatter</span></div>
+      <div class="stat"><b>$100K</b><span>maximum fine — plus up to a year in prison</span></div>
+      <div class="stat key"><b>0</b><span>charges ever brought</span></div>
+    </div>
+
+    <div class="duo case-grid">
+      <div class="prose">
+        <p>The investigation was led by the Federal Communications Commission. Right after the hack, its spokesman said the perpetrators faced a fine of up to $100,000 and up to a year in prison.</p>
+        <p>Nobody ever claimed responsibility for the stunt. The official inquiry, journalists, and enthusiasts who have spent decades re-examining the recording frame by frame agree on one thing: the identities and motives of the hijackers are unknown.</p>
+        <p>In 1992 the five-year statute of limitations ran out. Even if the man in the mask gave his name tomorrow, criminal punishment would no longer await him.</p>
+      </div>
+      <div class="asides">
+        <div class="aside">
+          <h3>Not the first case</h3>
+          <p>In April 1986 the engineer John MacDougall, under the alias Captain Midnight, overrode HBO’s satellite signal with a text protest against subscription fees. He was tracked down and fined $5,000. The Chicago hijackers never were.</p>
+        </div>
+        <div class="aside">
+          <h3>The prank people believed</h3>
+          <p>Soon after the incident, Chicago’s WMAQ-TV jokingly inserted footage of the hijack into Mark Giangreco’s sports segment. Viewers took it for a new intrusion and flooded the studio’s phone lines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THEORIES ================= -->
+<section class="sec" id="theories">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow mono">Theories</p>
+      <h2>Who it could have been</h2>
+      <p>In more than thirty years of speculation, two main hypotheses have remained. Neither has been confirmed.</p>
+    </div>
+
+    <div class="theories">
+      <article class="th">
+        <span class="mono">Theory one</span>
+        <h3>An insider at WGN</h3>
+        <p>A station employee with a grudge — current or former.</p>
+        <p><b>Points in favor.</b> WGN was hit first, and the second broadcast carries jabs at its sportscaster and at the call letters themselves. The hijacker also understood how the studio-to-transmitter link worked.</p>
+      </article>
+      <article class="th">
+        <span class="mono">Theory two</span>
+        <h3>Chicago hackers</h3>
+        <p>Members of the local computer underground, in it for the prank itself.</p>
+        <p><b>Points in favor.</b> Chicago is the city where the first bulletin board system, a BBS, went live in 1978. By the late eighties it had plenty of people interested in stress-testing communications systems.</p>
+      </article>
+      <article class="th known">
+        <span class="mono">No theories</span>
+        <h3>What is known for sure</h3>
+        <ul>
+          <li>At least two people were involved.</li>
+          <li>The transmitter most likely stood somewhere with a view of both towers.</li>
+          <li>Nobody has confessed or been named officially.</li>
+          <li>Recordings of both intrusions survive — viewers’ VCRs were rolling that evening.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <p class="closing-line">The airwaves were back within half a minute. <em>The name is still unknown today.</em></p>
+    <a class="replay" href="#hero" id="replay">Replay the channel 11 hijack <span aria-hidden="true">↑</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h2 class="mono">Sources</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Max_Headroom_signal_hijacking" target="_blank" rel="noopener">Max Headroom signal hijackings — Wikipedia</a></li>
+        <li>Chris Knittel. The Mystery of the Creepiest Television Hack. Motherboard, 2013</li>
+        <li>Jay Shefsky. 30 Years Later, Notorious «Max Headroom Incident» Remains a Mystery. WTTW News, 2017</li>
+        <li>Sean Gallagher. Thirty years later, «Max Headroom» TV pirate remains at large. Ars Technica, 2017</li>
+        <li>John Camper, Steve Daley. A powerful video prankster could become Max Jailroom. Chicago Tribune, 24.11.1987</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="mono">About this page</h2>
+      <p>All images on the screen are stylized illustrations drawn in code; there is no genuine footage here. The quotes are given as heard in the original English. The page is built with HTML, CSS, and vanilla JavaScript.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- “Unsolved”: time elapsed since Nov 22, 1987 ---------- */
+  function plural(n, one, many) {
+    return n === 1 ? one : many;
+  }
+  (function () {
+    var now = new Date();
+    var y = now.getFullYear() - 1987, m = now.getMonth() - 10, d = now.getDate() - 22;
+    if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    var parts = [y + ' ' + plural(y, 'year', 'years')];
+    if (m) parts.push(m + ' ' + plural(m, 'month', 'months'));
+    if (d) parts.push(d + ' ' + plural(d, 'day', 'days'));
+    $('since').textContent = parts.join(' ');
+  })();
+
+  /* ---------- Monitor ---------- */
+  var mon = $('monitor'), wrap = $('monWrap'), hero = $('hero');
+  var capEl = $('cap'), bar = $('bar'), tc = $('tc'), go = $('go'), snd = $('snd');
+  var statusEl = $('monStatus'), osdCh = $('osdCh'), osdName = $('osdName');
+  var chBtns = Array.prototype.slice.call(document.querySelectorAll('.ch'));
+
+  // [time fraction, caption, frame: 0 — man in mask, 1 — mask at camera, 2 — black screen, 3 — static]
+  var CH = {
+    9: {
+      osd: 'CH 09', name: 'WGN-TV', total: 30, dur: 11000,
+      caps: [
+        [0, '[the screen goes dark]', 2],
+        [0.5, '[a man in a mask sways in front of a corrugated sheet]', 0],
+        [0.68, '[no voice — only a hum and crackle]', 0],
+        [0.87, '[WGN engineers switch the frequency of the link]', 0]
+      ],
+      after: '“Well, if you’re wondering what happened, so am I.” Dan Roan, WGN'
+    },
+    11: {
+      osd: 'CH 11', name: 'WTTW', total: 90, dur: 31000,
+      caps: [
+        [0, '“That does it. He’s a frickin’ nerd!”', 0],
+        [0.1, '“I think I’m better than Chuck Swirsky. Frickin’ liberal!”', 0],
+        [0.21, '[holds up a can of Pepsi] “Catch the wave!”', 0],
+        [0.32, '[groans, then sings] “Your love is fading.”', 0],
+        [0.43, '[hums the Clutch Cargo theme] “I still see the X!”', 0],
+        [0.55, '“I made a giant masterpiece for all the Greatest World Newspaper nerds!”', 0],
+        [0.67, '[puts on the glove] “My brother is wearing the other one. And this one is dirty!”', 0],
+        [0.79, '[cut, mask right at the camera] “Oh no, they’re coming to get me!”', 1],
+        [0.91, '[a figure in a maid costume swats him with a fly swatter. Static]', 3]
+      ],
+      after: '[Doctor Who carries on as if nothing had happened]'
+    }
+  };
+
+  var ch = 9, running = false, token = 0, touched = false, inView = false;
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function fmt(s) {
+    var t = Math.floor(s);
+    return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  }
+  function setMode(m) { mon.dataset.mode = m; }
+  function setStatic(on) { mon.dataset.static = on ? '1' : '0'; }
+  function setCap(t) { capEl.textContent = t; }
+  function prog(p) {
+    var c = CH[ch];
+    bar.style.width = (p * 100).toFixed(1) + '%';
+    tc.textContent = fmt(p * c.total) + ' / ' + fmt(c.total);
+  }
+  function ui(status) {
+    go.textContent = running ? 'Restore the broadcast' : 'Hijack the signal';
+    go.dataset.on = running ? '1' : '0';
+    statusEl.textContent = status || (running ? 'Signal hijacked' : 'On air as scheduled');
+    wrap.classList.toggle('hj', running);
+  }
+
+  function setCh(n) {
+    if (n === ch && !running) return;
+    var my = ++token;
+    running = false;
+    ch = n;
+    mon.dataset.ch = String(n);
+    mon.dataset.cut = '0';
+    setMode('normal');
+    chBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.ch === n)); });
+    osdCh.textContent = CH[n].osd;
+    osdName.textContent = CH[n].name;
+    setCap(''); prog(0); audio('off'); ui();
+    if (!reduce) {
+      setStatic(true); audio('static');
+      setTimeout(function () { if (my === token) { setStatic(false); audio('off'); } }, 220);
+    }
+  }
+
+  function stop() {
+    token++;
+    running = false;
+    mon.dataset.cut = '0';
+    setStatic(false); setMode('normal'); setCap(''); prog(0); audio('off'); ui();
+  }
+
+  async function intrude() {
+    var my = ++token, c = CH[ch];
+    running = true;
+    mon.dataset.cut = '0';
+    setMode('normal'); setCap(''); prog(0); ui();
+
+    if (!reduce) {
+      setStatic(true); audio('static');
+      hero.classList.add('glitch');
+      setTimeout(function () { hero.classList.remove('glitch'); }, 700);
+      await sleep(520);
+      if (my !== token) return;
+      setStatic(false);
+    }
+    setMode('hijack');
+
+    var t0 = performance.now(), last = null;
+    await new Promise(function (res) {
+      (function frame(now) {
+        if (my !== token) return res();
+        var p = Math.min(1, (now - t0) / c.dur);
+        prog(p);
+        var cur = c.caps[0];
+        for (var i = 0; i < c.caps.length; i++) if (p >= c.caps[i][0]) cur = c.caps[i];
+        if (cur !== last) {
+          last = cur;
+          setCap(cur[1]);
+          mon.dataset.cut = String(cur[2]);
+          audio(cur[2] === 2 ? 'hiss' : cur[2] === 3 ? 'static' : 'buzz');
+        }
+        if (p < 1) requestAnimationFrame(frame); else res();
+      })(performance.now());
+    });
+    if (my !== token) return;
+
+    setCap('');
+    if (!reduce) {
+      setStatic(true); audio('static');
+      await sleep(420);
+      if (my !== token) return;
+      setStatic(false);
+    }
+    running = false;
+    mon.dataset.cut = '0';
+    setMode('after'); audio('off'); setCap(c.after); ui('Broadcast restored');
+
+    await sleep(8000);
+    if (my !== token) return;
+    setCap(''); setMode('normal'); prog(0); ui();
+  }
+
+  chBtns.forEach(function (b) {
+    b.addEventListener('click', function () { touched = true; setCh(+b.dataset.ch); });
+  });
+  go.addEventListener('click', function () {
+    touched = true;
+    if (running) stop(); else intrude();
+  });
+  $('replay').addEventListener('click', function (e) {
+    e.preventDefault();
+    touched = true;
+    setCh(11);
+    mon.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(intrude, reduce ? 100 : 900);
+  });
+
+  /* ---------- Screen noise ---------- */
+  var cv = $('noise'), cx = cv.getContext('2d');
+  var img = cx.createImageData(cv.width, cv.height);
+  var buf = new Uint32Array(img.data.buffer);
+  function drawNoise() {
+    for (var i = 0; i < buf.length; i++) {
+      var v = (Math.random() * 255) | 0;
+      buf[i] = 0xff000000 | (v << 16) | (v << 8) | v;
+    }
+    cx.putImageData(img, 0, 0);
+  }
+  var noiseOn = false, lastN = 0;
+  function noiseLoop(t) {
+    if (!noiseOn) return;
+    if (t - lastN > 66) { drawNoise(); lastN = t; }
+    requestAnimationFrame(noiseLoop);
+  }
+  drawNoise();
+
+  var autoDone = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      inView = es[0].isIntersecting;
+      if (inView && !reduce && !noiseOn) { noiseOn = true; requestAnimationFrame(noiseLoop); }
+      if (!inView) noiseOn = false;
+      // play the hijack once by itself — just as it happened to viewers
+      if (inView && !autoDone && !touched && !reduce) {
+        autoDone = true;
+        setTimeout(function () { if (!touched && inView && !running) intrude(); }, 2400);
+      }
+    }, { threshold: 0.45 }).observe(mon);
+  }
+
+  /* ---------- Audio (optional): hum and hiss ---------- */
+  var actx = null, nGain = null, bGain = null, sound = false, aState = 'off';
+  var LEVELS = { off: [0, 0], static: [0.5, 0], buzz: [0.07, 0.55], hiss: [0.05, 0] };
+  function initAudio() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    actx = new AC();
+    var master = actx.createGain();
+    master.gain.value = 0.16;
+    master.connect(actx.destination);
+
+    var len = actx.sampleRate;
+    var b = actx.createBuffer(1, len, actx.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    var ns = actx.createBufferSource();
+    ns.buffer = b; ns.loop = true;
+    nGain = actx.createGain(); nGain.gain.value = 0;
+    ns.connect(nGain); nGain.connect(master); ns.start();
+
+    var o = actx.createOscillator();
+    o.type = 'sawtooth'; o.frequency.value = 59.94;
+    var lp = actx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 720;
+    bGain = actx.createGain(); bGain.gain.value = 0;
+    o.connect(lp); lp.connect(bGain); bGain.connect(master); o.start();
+    return true;
+  }
+  function audio(state) {
+    aState = state;
+    if (!actx) return;
+    var lv = sound ? LEVELS[state] : LEVELS.off, t = actx.currentTime;
+    nGain.gain.setTargetAtTime(lv[0], t, 0.02);
+    bGain.gain.setTargetAtTime(lv[1], t, 0.03);
+  }
+  snd.addEventListener('click', function () {
+    touched = true;
+    if (!actx && !initAudio()) { snd.textContent = 'Sound unavailable'; snd.disabled = true; return; }
+    sound = !sound;
+    if (sound && actx.state === 'suspended') actx.resume();
+    snd.setAttribute('aria-pressed', String(sound));
+    snd.textContent = sound ? 'Hum: on' : 'Hum: off';
+    audio(aState);
+  });
+
+  /* ---------- Hijack diagram ---------- */
+  var pwr = $('pwr'), pwrOut = $('pwrOut'), mP = $('mP'), beamP = $('beamP');
+  var city = $('city'), verdict = $('verdict'), vT = $('vT'), vD = $('vD');
+  var STUDIO = 45;
+  var TEXT = {
+    ok: ['Studio on air', 'The rogue signal is too weak: the receiver doesn’t even notice it.'],
+    mix: ['The picture tears apart', 'The signals are nearly equal. The receiver keeps jumping between them — the screens fill with noise.'],
+    hj: ['Signal hijacked', 'The rogue beam is stronger. The receiver has locked onto it, and the man in the mask is going out to the city.']
+  };
+  function lab() {
+    var p = +pwr.value;
+    var s = p < STUDIO - 7 ? 'ok' : p <= STUDIO + 7 ? 'mix' : 'hj';
+    pwrOut.textContent = p + '%';
+    pwr.style.setProperty('--p', p + '%');
+    mP.style.setProperty('--v', p + '%');
+    beamP.style.strokeWidth = (0.6 + p / 100 * 8).toFixed(2);
+    beamP.style.opacity = p === 0 ? 0 : (0.35 + p / 100 * 0.65).toFixed(2);
+    if (verdict.dataset.s !== s) {
+      verdict.dataset.s = s;
+      city.dataset.s = s;
+      vT.textContent = TEXT[s][0];
+      vD.textContent = TEXT[s][1];
+    }
+  }
+  pwr.addEventListener('input', lab);
+  lab();
+})();
+</script>
+</body>
+</html>
